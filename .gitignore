@@ -1,0 +1,13 @@
+/tests/fixtures/
+/tests/agents_sandbox/
+/agents/
+guard.json
+*.pyc
+__pycache__/
+*.db
+*.db-wal
+*.db-shm
+*.xz
+*.out
+*_output.txt
+.DS_Store

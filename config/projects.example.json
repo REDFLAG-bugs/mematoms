@@ -1,0 +1,21 @@
+{
+  "projects": [
+    {
+      "root": "~/projects/my-app",
+      "name": "My App",
+      "handoff_globs": ["docs/HANDOFF_20*.md"],
+      "auto_handoff_dir": "docs/handoffs_auto",
+      "decisions": "docs/decisions.md"
+    }
+  ],
+  "handoff_at": 0.90,
+  "long_task_at": 0.75,
+  "handoff_model": "sonnet",
+  "confirm_new_session": true,
+  "context_windows": {
+    "claude-opus-5": 1000000,
+    "claude-sonnet-5": 1000000,
+    "claude-fable-5": 1000000,
+    "default": 200000
+  }
+}

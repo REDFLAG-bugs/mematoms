@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "/usr/bin/python3 /Users/YOUR_USER/.claude/hooks/umem/umem_agent.py cursor session-start"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "/usr/bin/python3 /Users/YOUR_USER/.claude/hooks/umem/umem_agent.py cursor prompt"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "/usr/bin/python3 /Users/YOUR_USER/.claude/hooks/umem/umem_agent.py cursor post-tool"
+      }
+    ],
+    "stop": [
+      {
+        "command": "/usr/bin/python3 /Users/YOUR_USER/.claude/hooks/umem/umem_agent.py cursor stop"
+      }
+    ]
+  }
+}

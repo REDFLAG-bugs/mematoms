@@ -1,0 +1,61 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem_agent.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" codex session-start; exit 0",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem_agent.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" codex prompt; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem_agent.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" codex pre-tool; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem_agent.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" codex post-tool; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem_agent.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" codex stop; exit 0",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

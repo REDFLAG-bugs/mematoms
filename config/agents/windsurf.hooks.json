@@ -1,0 +1,32 @@
+{
+  "hooks": {
+    "pre_write_code": [
+      {
+        "name": "memory-atoms-pre-tool",
+        "command": ["/usr/bin/python3", "/Users/YOUR_USER/.claude/hooks/umem/umem_agent.py", "windsurf", "pre-tool"],
+        "timeout": 10000
+      }
+    ],
+    "post_write_code": [
+      {
+        "name": "memory-atoms-post-tool",
+        "command": ["/usr/bin/python3", "/Users/YOUR_USER/.claude/hooks/umem/umem_agent.py", "windsurf", "post-tool"],
+        "timeout": 10000
+      }
+    ],
+    "pre_user_prompt": [
+      {
+        "name": "memory-atoms-prompt",
+        "command": ["/usr/bin/python3", "/Users/YOUR_USER/.claude/hooks/umem/umem_agent.py", "windsurf", "prompt"],
+        "timeout": 10000
+      }
+    ],
+    "post_cascade_response": [
+      {
+        "name": "memory-atoms-stop",
+        "command": ["/usr/bin/python3", "/Users/YOUR_USER/.claude/hooks/umem/umem_agent.py", "windsurf", "stop"],
+        "timeout": 15000
+      }
+    ]
+  }
+}

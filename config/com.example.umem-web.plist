@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Optional: start the web view at login. Replace USER, copy to ~/Library/LaunchAgents/, then:
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.umem-web.plist -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.example.umem-web</string>
+  <key>ProgramArguments</key><array><string>/usr/bin/python3</string><string>/Users/USER/.claude/hooks/umem/umem_web.py</string><string>--port</string><string>8791</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+</dict></plist>

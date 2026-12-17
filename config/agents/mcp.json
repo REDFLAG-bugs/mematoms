@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mematoms": {
+      "command": "/usr/bin/python3",
+      "args": ["/Users/YOUR_USER/.claude/hooks/umem/umem_mcp.py"]
+    }
+  }
+}

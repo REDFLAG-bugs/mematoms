@@ -1,0 +1,22 @@
+"""show with unknown / ambiguous / wildcard prefixes; stats and sessions on an empty archive."""
+from _common import *
+fresh_db()
+rc, out, err = cli("stats")
+print("stats on empty archive:", out.strip())
+check("stats on empty archive prints 0 messages (not None)", "None" not in out)
+rc, out, err = cli("sessions"); print("sessions on empty:", repr(out))
+P = proj()
+umem.archive(write_jsonl(os.path.join(WORK, "a.jsonl"), [user("alpha session text")]), "abc11111-aaaa", P, LID)
+umem.archive(write_jsonl(os.path.join(WORK, "b.jsonl"), [user("beta session text")]), "abc22222-bbbb", P, LID)
+for q in ("zzz", "abc", "", "%", "_bc", "abc1"):
+    rc, out, err = cli("show", q)
+    print(f"show {q!r:7} rc={rc} -> {out.strip().splitlines()[1] if out.strip() else '(nothing printed)'}  {err.strip()[-80:]}")
+rc, out, err = cli("show", "zzz")
+check("show with an unknown id says so (not silent)", out.strip() != "", "prints nothing, exit 0")
+rc, out, err = cli("show", "abc")
+check("show with an ambiguous prefix lists the candidates", "abc22222" in out and "abc11111" in out, "silently shows one of them")
+rc, out, err = cli("show", "%")
+check("'%' is not a wildcard that matches any session", out.strip() == "" or "not found" in out.lower())
+rc, out, err = cli("show", "abc11111", "5")
+check("show past the end says so", out.strip() != "", "prints nothing")
+done()

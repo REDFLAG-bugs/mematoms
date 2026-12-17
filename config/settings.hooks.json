@@ -1,0 +1,73 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" session-start; exit 0",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" prompt; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" precompact; exit 0",
+            "timeout": 600
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" session-end; exit 0",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" pre-tool; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/hooks/umem/umem.py\"; [ -f \"$f\" ] && /usr/bin/python3 \"$f\" post-tool; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

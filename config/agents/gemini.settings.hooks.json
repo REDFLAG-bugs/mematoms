@@ -1,0 +1,69 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "name": "memory-atoms-session-start",
+            "type": "command",
+            "command": "/usr/bin/python3 /Users/YOUR_USER/.claude/hooks/umem/umem_agent.py gemini session-start",
+            "timeout": 20000
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "memory-atoms-prompt",
+            "type": "command",
+            "command": "/usr/bin/python3 /Users/YOUR_USER/.claude/hooks/umem/umem_agent.py gemini prompt",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "name": "memory-atoms-pre-tool",
+            "type": "command",
+            "command": "/usr/bin/python3 /Users/YOUR_USER/.claude/hooks/umem/umem_agent.py gemini pre-tool",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "write_file|replace",
+        "hooks": [
+          {
+            "name": "memory-atoms-post-tool",
+            "type": "command",
+            "command": "/usr/bin/python3 /Users/YOUR_USER/.claude/hooks/umem/umem_agent.py gemini post-tool",
+            "timeout": 10000
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "name": "memory-atoms-stop",
+            "type": "command",
+            "command": "/usr/bin/python3 /Users/YOUR_USER/.claude/hooks/umem/umem_agent.py gemini stop",
+            "timeout": 15000
+          }
+        ]
+      }
+    ]
+  }
+}
